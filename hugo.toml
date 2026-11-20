@@ -4,8 +4,12 @@ title = 'Daniel Alemayehu'
 theme = 'terminal'
 pagination.pagerSize = 5
 
-[markup.goldmark.renderer]
-unsafe = true
+[markup]
+	[goldmark.renderer]
+		unsafe = true
+
+[security]
+  allowContent = ['! ^text/html$']
 
 [params]
   favicon = "favicon.png"

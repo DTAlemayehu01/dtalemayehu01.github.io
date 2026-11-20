@@ -1,3 +1,5 @@
+
+
 figure {
 	display: flex;
 	flex-wrap: wrap;
@@ -117,4 +119,11 @@ figcaption a {
   transition: 0.5s ease;
   background-color: black;
   overflow: hidden;
+}
+
+.post-subtitle {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--accent);
+  opacity: 0.6;
 }

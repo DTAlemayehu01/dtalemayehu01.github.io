@@ -1,0 +1,11 @@
+<figure class="highlight center">
+  {{- if transform.CanHighlight .Type }}
+    <pre tabindex="0" class="chroma"><code class="language-{{ .Type }}" data-lang="{{ .Type }}"{{- if .Attributes.title }} code-title="{{ .Attributes.title }}"{{- end}}>
+      {{- with transform.HighlightCodeBlock . -}}
+      {{ .Inner }}
+      {{- end -}}
+    </code></pre>
+  {{- else }}
+  <pre tabindex="0"><code class="language-{{ .Type }}" data-lang="{{ .Type }}"{{- if .Attributes.title }} code-title="{{ .Attributes.title }}"{{- end}}>{{ .Inner }}</code></pre>
+  {{- end }}
+</figure>

@@ -1,8 +1,15 @@
-
-
 figure {
 	display: flex;
 	flex-wrap: wrap;
+}
+
+figure.highlight {
+    display:grid;
+    width: 60vw;
+}
+
+code span {
+    padding: 0 4px;
 }
 
 figure figcaption {

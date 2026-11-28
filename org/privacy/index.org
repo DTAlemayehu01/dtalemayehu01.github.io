@@ -1,0 +1,13 @@
+# Created 2026-11-28 Sat 06:11
+#+title: Privacy Policy
+#+date: 2026-03-15
+#+hugo_base_dir: ~/src/dtalemayehu01-github-io
+#+hugo_section: /privacy
+
+#+hugo_draft: false
+* Privacy Policy
+Interesting... a privacy policy on a personal blog? What could this be?
+
+I write a lot about engineering ethics and how engineers should continue to be conscious of the ethical considerations and assumptions of anything they build, this being no exception. [[https://indieweb.org/disclosure][IndieWeb]] provides good justification for privacy policies on personal websites. Anyways, full privacy policy proceeds below.
+
+I do not collect any analytics personally on this website, part of the ethos of this website is the appreciation of static simplistic web pages and my lack of investment in the popularity of this website. This is a hobby project. However it's hosted on [[https://docs.github.com/en/site-policy/privacy-policies][Github Pages]] so you're subject to whatever information they decide to collect there. Of course, their privacy policy is terse and lengthy so I'd recommend using https://tosdr.org/en to understand what information they collect.

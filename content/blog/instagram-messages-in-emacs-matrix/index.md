@@ -351,11 +351,11 @@ And now we're in our matrix server!
 There should be an admin room where we're going to register the appservice.
 We can send the following message to register the app
 
-````md { hl_lines="5-6 11 13" }
+````md { hl_lines="4-6 11 13" }
 !admin appservices register
 ```
 id: instagram
-url: http://localhost:29330
+url: http://10.10.10.30:29330
 as_token: string # set to random string, must be equal to the appservice.as_token in mautrix-instagram/config.yaml
 hs_token: string # set to random string, must be equal to the appservice.hs_token in mautrix-instagram/config.yaml
 sender_localpart: string # random, not really relevant

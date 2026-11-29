@@ -1,4 +1,4 @@
-# Created 2026-11-28 Sat 06:11
+# Created 2026-11-29 Sun 11:23
 #+title: Instagram Messages In Emacs
 #+date: 2026-11-27
 #+hugo_base_dir: ~/src/personal-projects/dtalemayehu01-github-io/
@@ -304,7 +304,7 @@ We can send the following message to register the app
 !admin appservices register
 ```
 id: instagram
-url: http://localhost:29330
+url: http://10.10.10.30:29330
 as_token: string # set to random string, must be equal to the appservice.as_token in mautrix-instagram/config.yaml
 hs_token: string # set to random string, must be equal to the appservice.hs_token in mautrix-instagram/config.yaml
 sender_localpart: string # random, not really relevant

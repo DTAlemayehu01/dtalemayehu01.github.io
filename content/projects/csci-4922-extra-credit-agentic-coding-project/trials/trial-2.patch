@@ -1,0 +1,124 @@
+diff --git a/Libraries/LibWeb/Rust/src/css/parser/value_parser.rs b/Libraries/LibWeb/Rust/src/css/parser/value_parser.rs
+index de58911fa3..223e4657b8 100644
+--- a/Libraries/LibWeb/Rust/src/css/parser/value_parser.rs
++++ b/Libraries/LibWeb/Rust/src/css/parser/value_parser.rs
+@@ -4906,11 +4906,24 @@ fn assign_shorthand_components(
+     properties: &[u16],
+     offset: usize,
+     parsed: &mut [Option<StyleValueData>],
++) -> bool {
++    let property_indices = (0..properties.len()).collect::<Vec<_>>();
++    assign_shorthand_components_in_order(context, components, properties, &property_indices, offset, parsed)
++}
++
++fn assign_shorthand_components_in_order(
++    context: &ParseContext,
++    components: &[ComponentValue],
++    properties: &[u16],
++    property_indices: &[usize],
++    offset: usize,
++    parsed: &mut [Option<StyleValueData>],
+ ) -> bool {
+     if offset == components.len() {
+         return true;
+     }
+-    for (property_index, &property) in properties.iter().enumerate() {
++    for &property_index in property_indices {
++        let property = properties[property_index];
+         if parsed[property_index].is_some() {
+             continue;
+         }
+@@ -4919,7 +4932,7 @@ fn assign_shorthand_components(
+                 continue;
+             };
+             parsed[property_index] = Some(value);
+-            if assign_shorthand_components(context, components, properties, end, parsed) {
++            if assign_shorthand_components_in_order(context, components, properties, property_indices, end, parsed) {
+                 return true;
+             }
+             parsed[property_index] = None;
+@@ -5874,6 +5887,13 @@ fn parse_animation_transition_shorthand(
+         ),
+         _ => return ParseOutcome::NotHandled,
+     };
++    // `<custom-ident>` also matches timing function and behavior keywords, so assign those roles first.
++    // Otherwise `transition: 0.5s ease` would name a property called "ease" instead of transitioning all properties.
++    let parse_order = if property == property_id::TRANSITION {
++        vec![1, 2, 3, 4, 0]
++    } else {
++        (0..parsed_longhands.len()).collect()
++    };
+     let layers = values.split(ComponentValue::is_comma).collect::<Vec<_>>();
+     let mut coordinated = vec![Vec::with_capacity(layers.len()); parsed_longhands.len()];
+     for layer in &layers {
+@@ -5882,7 +5902,7 @@ fn parse_animation_transition_shorthand(
+             return ParseOutcome::Invalid;
+         }
+         let mut parsed = vec![None; parsed_longhands.len()];
+-        if !assign_shorthand_components(context, &components, parsed_longhands, 0, &mut parsed) {
++        if !assign_shorthand_components_in_order(context, &components, parsed_longhands, &parse_order, 0, &mut parsed) {
+             return ParseOutcome::Invalid;
+         }
+         for (index, &longhand) in parsed_longhands.iter().enumerate() {
+diff --git a/Tests/LibWeb/Text/expected/css/native-shorthand-serialization.txt b/Tests/LibWeb/Text/expected/css/native-shorthand-serialization.txt
+index 5bbe6b6d4f..e08e32b681 100644
+--- a/Tests/LibWeb/Text/expected/css/native-shorthand-serialization.txt
++++ b/Tests/LibWeb/Text/expected/css/native-shorthand-serialization.txt
+@@ -3,7 +3,7 @@ animation: 2s ease 1s 3 alternate both paused 雪 => 2s 1s 3 alternate both paus
+ animation: 1s linear linear, 2s ease-in 雨 => 1s linear linear, 2s ease-in 雨
+ transition: all => all
+ transition: opacity 1s ease 2s, color 3s linear => opacity 1s 2s, color 3s linear
+-transition: ease 1s => ease 1s
++transition: ease 1s => 1s
+ scroll-timeline: --雪 => --雪
+ scroll-timeline: --雪 inline, --雨 block => --雪 inline, --雨
+ view-timeline: --雪 => --雪
+diff --git a/Tests/LibWeb/Text/expected/css/transition-shorthand-easing-keyword-is-not-a-property-name.txt b/Tests/LibWeb/Text/expected/css/transition-shorthand-easing-keyword-is-not-a-property-name.txt
+new file mode 100644
+index 0000000000..692de2fda6
+--- /dev/null
++++ b/Tests/LibWeb/Text/expected/css/transition-shorthand-easing-keyword-is-not-a-property-name.txt
+@@ -0,0 +1,5 @@
++transition-property: all
++transition-duration: 0.5s
++transition-timing-function: ease
++animations: 1
++animation property: opacity
+diff --git a/Tests/LibWeb/Text/input/css/transition-shorthand-easing-keyword-is-not-a-property-name.html b/Tests/LibWeb/Text/input/css/transition-shorthand-easing-keyword-is-not-a-property-name.html
+new file mode 100644
+index 0000000000..eda9140229
+--- /dev/null
++++ b/Tests/LibWeb/Text/input/css/transition-shorthand-easing-keyword-is-not-a-property-name.html
+@@ -0,0 +1,32 @@
++<!DOCTYPE html>
++<html>
++<script src="../include.js"></script>
++<style>
++    #overlay {
++        width: 100px;
++        height: 100px;
++        opacity: 0;
++        transition: 0.5s ease;
++    }
++
++    #overlay.visible {
++        opacity: 0.8;
++    }
++</style>
++<div id="overlay"></div>
++<script>
++    test(() => {
++        const overlay = document.getElementById("overlay");
++        const style = getComputedStyle(overlay);
++        println(`transition-property: ${style.transitionProperty}`);
++        println(`transition-duration: ${style.transitionDuration}`);
++        println(`transition-timing-function: ${style.transitionTimingFunction}`);
++
++        overlay.classList.add("visible");
++        const animations = overlay.getAnimations();
++        println(`animations: ${animations.length}`);
++        if (animations.length > 0)
++            println(`animation property: ${animations[0].transitionProperty}`);
++    });
++</script>
++</html>

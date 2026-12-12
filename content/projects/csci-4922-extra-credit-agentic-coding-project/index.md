@@ -2,7 +2,7 @@
 title = "CSCI 4922 Extra Credit Agentic Coding Project"
 author = ["Danny Alemayehu"]
 date = 2026-12-11
-draft = true
+draft = false
 +++
 
 ## Introduction {#introduction}
@@ -1082,12 +1082,12 @@ This is a lengthy diff but a couple of things stand out that are worth noting.
 4.  The AI wrote a test that successfully determines the keywords in the stylesheet are properly parsed but was less robust than the accepted solution.
 
 
-## Trial 3: Local Model Test {#trial-3-local-model-test}
-
-
 ## Conclusion {#conclusion}
 
 Evidently, models need structure and standards to contribute well to codebases.
-Models also tend to
+The future of models also seems still interesting as despite my lack of safeguards around testing the model intelligently provided, a decent test writeup, did not modify tests unless it was a part of the fix, and fixed the issue from a relatively sparse description and an AGENTS.md.
+This experiment would be worthwhile reproducing on a smaller model to see if cheaper models can begin to match the performance the stealth model has on this relatively localized change which would provide good implications for small localized changes and chain-of-thought prompting/reasoning.
+However, results remain limited in key ways as my testing on a stealth model means I do not have much outside of speculation on how capable this model was (contemporary speculation suggests it is Deepseek V4 Flash).
+In addition, it is not testing more contenious model limitations such as long horizon tasks.
 
 [^fn:1]: Unfortunately, this remains a claim as I forgot to write this down but did include the relevant session md files in the submission. Using tokenizers on the sessions will result in vastly different results but I'd argue this is a direct consequence of what work was done in each (searching vs planning and coding).

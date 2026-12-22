@@ -4,13 +4,26 @@ title = 'Daniel Alemayehu'
 theme = 'terminal'
 pagination.pagerSize = 5
 
-[markup.goldmark.renderer]
-    unsafe = true
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.extensions]
+      [markup.goldmark.extensions.passthrough]
+        enable = true
+        [markup.goldmark.extensions.passthrough.delimiters]
+          block = [['\[', '\]'], ['$$', '$$']]
+          inline = [['\(', '\)']]
+    # [markup.goldmark.parser]
+    #   [markup.goldmark.parser.attribute]
+    #     block = true
+    [markup.goldmark.renderer]
+        unsafe = true
 
 [security]
   allowContent = ['! ^text/html$']
 
 [params]
+  math = true
+
   favicon = "favicon.png"
 
   # dir name of your main content (default is `content/posts`).
